@@ -21,13 +21,34 @@ The algorithm is specifically tuned for the **Sakhir** circuit layout, resolving
 - **Progressive Longitudinal Control:** Continuously modulates target speed based on forward clearance and Ackermann steering angle, incorporating acceleration and deceleration rate limiters to prevent wheel lockup or physics wall-tunneling in the simulator.
 - **Live Telemetry & Stopwatch:** Real-time console tracking of current lap time, cumulative time, average lap time, and personal best across 10-lap endurance runs.
 
-## **2. Step-by-Step Guide to Run the Simulation**
+## **2. Step-by-Step Guide to Install & Run the Simulation**
 
-### **Step 1: Verify Prerequisites**
-Ensure your system has **Ubuntu 22.04 LTS**, **ROS 2 Humble**, and the **`f1tenth_gym_ros`** simulator installed inside your ROS 2 workspace (`~/f1tenth_ws`).
+### **Step 1: Install RViz2 and F1TENTH Gym ROS (`f1tenth_gym_ros`)**
+If you do not have RViz2 or the F1TENTH simulator installed on **Ubuntu 22.04 LTS** with **ROS 2 Humble**, follow these steps:
 
-### **Step 2: Clone and Build the Package**
-1. Navigate to your workspace `src` folder and clone this repository:
+1. Install RViz2, Nav2 map tools, and required ROS 2 dependencies:
+```bash
+sudo apt update
+sudo apt install -y ros-humble-rviz2 ros-humble-nav2-map-server ros-humble-nav2-lifecycle-manager ros-humble-ackermann-msgs ros-humble-xacro python3-pip git
+```
+
+2. Clone and install the core `f1tenth_gym` physics engine:
+```bash
+cd ~
+git clone https://github.com/f1tenth/f1tenth_gym.git
+cd f1tenth_gym
+pip3 install -e .
+```
+
+3. Create your ROS 2 workspace and clone the `f1tenth_gym_ros` bridge:
+```bash
+mkdir -p ~/f1tenth_ws/src
+cd ~/f1tenth_ws/src
+git clone https://github.com/f1tenth/f1tenth_gym_ros.git
+```
+
+### **Step 2: Clone and Build This Controller Package**
+1. Inside `~/f1tenth_ws/src`, clone this repository:
 ```bash
 cd ~/f1tenth_ws/src
 git clone https://github.com/DanielReborn01/ReactiveControlsF1Tenth.git
@@ -39,21 +60,25 @@ cp ~/f1tenth_ws/src/ReactiveControlsF1Tenth/maps/Sakhir_map.* ~/f1tenth_ws/src/f
 cp ~/f1tenth_ws/src/ReactiveControlsF1Tenth/maps/sim.yaml ~/f1tenth_ws/src/f1tenth_gym_ros/config/sim.yaml
 ```
 
-3. Build the workspace using `colcon`:
+3. Initialize `rosdep`, install workspace dependencies, and build using `colcon`:
 ```bash
+sudo apt install -y python3-rosdep2
+rosdep update
 cd ~/f1tenth_ws
-colcon build --packages-select follow_the_gap_pkg f1tenth_gym_ros
+source /opt/ros/humble/setup.bash
+rosdep install -i --from-path src --rosdistro humble -y
+colcon build
 source install/setup.bash
 ```
 
-### **Step 3: Launch the Sakhir Simulator (Terminal 1)**
+### **Step 3: Launch the Sakhir Simulator & RViz2 (Terminal 1)**
 Open a terminal, source the workspace, and start the F1TENTH Gym ROS bridge:
 ```bash
 cd ~/f1tenth_ws
 source install/setup.bash
 ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 ```
-Wait until the RViz2 window opens showing the **Sakhir** track and the ego vehicle spawned at the starting line.
+Wait until the **RViz2** window opens showing the **Sakhir** track and the ego vehicle spawned at the starting line.
 
 ### **Step 4: Run the Reactive Controller Node (Terminal 2)**
 Open a second terminal, source the workspace, and start `gap_node`:
@@ -96,9 +121,9 @@ ReactiveControlsF1Tenth/
 │   ├── __init__.py
 │   └── gap_node.py          # Main ROS 2 node 
 ├── maps/
-│   ├── Sakhir_map.png       
-│   ├── Sakhir_map.yaml      
-│   └── sim.yaml             
+│   ├── Sakhir_map.pgm       
+│   ├── Sakhir_map.yaml     
+│   └── sim.yaml            
 ├── resource/
 ├── test/
 ├── package.xml
