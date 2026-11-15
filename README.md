@@ -1,8 +1,6 @@
 <div align="center">
 
-# **F1TENTH Reactive Control — Optimized Follow the Gap (Sakhir Circuit)**
-
-**Unified long-horizon architecture featuring an adaptive safety bubble, disparity extension, and progressive braking in ROS 2 Humble**
+# **F1TENTH Reactive Control (Sakhir Circuit)**
 
 **Author:** William Daniel Amaya Orellana  
 **Institution:** Escuela Superior Politécnica del Litoral (ESPOL) — Mechatronics Engineering
@@ -46,6 +44,11 @@ mkdir -p ~/f1tenth_ws/src
 cd ~/f1tenth_ws/src
 git clone https://github.com/f1tenth/f1tenth_gym_ros.git
 ```
+### [RViz2_and_F1TENTH_Gym_ROS_Installation_Amaya](https://www.youtube.com/watch?v=ygkdK3d4sic)
+
+[![RViz2_and_F1TENTH_Gym_ROS_Installation_Amaya](https://img.youtube.com/vi/ygkdK3d4sic/hqdefault.jpg)](https://www.youtube.com/watch?v=ygkdK3d4sic)
+
+The errors I get when running the commands are because I already have everything installed, don't worry.
 
 ### **Step 2: Clone and Build This Controller Package**
 1. Inside `~/f1tenth_ws/src`, clone this repository:
@@ -70,6 +73,10 @@ rosdep install -i --from-path src --rosdistro humble -y
 colcon build
 source install/setup.bash
 ```
+### [Clone_Build_Controller_Package_Amaya](https://www.youtube.com/watch?v=avaJLktZjt8)
+[![Clone_Build_Controller_Package_Amaya](https://img.youtube.com/vi/avaJLktZjt8/hqdefault.jpg)](https://www.youtube.com/watch?v=avaJLktZjt8)
+
+The errors I get when running the commands are because I already have everything installed, don't worry.
 
 ### **Step 3: Launch the Sakhir Simulator & RViz2 (Terminal 1)**
 Open a terminal, source the workspace, and start the F1TENTH Gym ROS bridge:
@@ -89,8 +96,9 @@ ros2 run follow_the_gap_pkg gap_node
 ```
 The vehicle will immediately accelerate down the main straight and display the live 10-lap stopwatch in Terminal 2.
 
-### **Step 5: Resetting the Vehicle (Optional)**
-If you want to restart the 10-lap run from the starting grid at any time, press `Ctrl + C` in both terminals, re-launch **Step 3** first, and then run **Step 4**.
+### [Run_Follow_the_Gap_Controller_Sakhir_Amaya](https://www.youtube.com/watch?v=hDd4POwknmk)
+
+[![Run_Follow_the_Gap_Controller_Sakhir_Amaya](https://img.youtube.com/vi/hDd4POwknmk/hqdefault.jpg)](https://www.youtube.com/watch?v=hDd4POwknmk)
 
 ## **3. Speed Profile & Control Parameters**
 
@@ -112,21 +120,3 @@ The ROS 2 node `ReactiveFollowGap` processes 2D LiDAR scans (`/scan`) and vehicl
 - **`lidar_callback(self, data)`**: Executes the main reactive pipeline on every LiDAR scan: measures forward clearance (`±8°` cone), runs disparity extension, applies the adaptive metric safety bubble (`0.35 m` straight / `0.52 m` corner), computes smoothed steering with slew-rate limits, modulates target speed progressively, and publishes `AckermannDriveStamped` messages.
 - **`odom_callback(self, msg)`**: Tracks vehicle coordinates `(x, y)` relative to the starting grid, detects lap completions once the car leaves the `8.0 m` start zone and re-enters within `2.0 m`, logs individual/cumulative/best lap times, and prints a summary report upon completing 10 collision-free laps.
 - **`update_live_stopwatch(self)` & `format_time(self, seconds)`**: Formats elapsed seconds into `MM:SS.ms` and refreshes a single-line live telemetry readout in the terminal without cluttering lap logs.
-
-## **5. Repository Structure**
-
-```text
-ReactiveControlsF1Tenth/
-├── follow_the_gap_pkg/
-│   ├── __init__.py
-│   └── gap_node.py          # Main ROS 2 node 
-├── maps/
-│   ├── Sakhir_map.pgm       
-│   ├── Sakhir_map.yaml     
-│   └── sim.yaml            
-├── resource/
-├── test/
-├── package.xml
-├── setup.cfg
-└── setup.py
-```
