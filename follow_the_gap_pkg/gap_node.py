@@ -64,10 +64,10 @@ class ReactiveFollowGap(Node):
         best_str = self.format_time(self.best_lap) if self.best_lap < float('inf') else '--:--.--'
 
         sys.stdout.write(
-            f'\r[CRONOMETRO] Vuelta {self.lap_count + 1}/{self.target_laps} | '
-            f'Vuelta actual: {self.format_time(current_lap_time)} | '
+            f'\r[OBS STOPWATCH] Lap {self.lap_count + 1}/{self.target_laps} | '
+            f'Current lap: {self.format_time(current_lap_time)} | '
             f'Total: {self.format_time(total_time)} | '
-            f'Mejor: {best_str}   '
+            f'Best: {best_str}    '
         )
         sys.stdout.flush()
 
