@@ -81,17 +81,15 @@ The errors I get when running the commands are because I already have everything
 ### **Step 3: Launch the Sakhir Simulator & RViz2 (Terminal 1)**
 Open a terminal, source the workspace, and start the F1TENTH Gym ROS bridge:
 ```bash
-cd ~/f1tenth_ws
-source install/setup.bash
-ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+source ~/f1tenth_ws/install/setup.bash
+ros2 launch follow_the_gap_pkg sakhir_sim.launch.py
 ```
 Wait until the **RViz2** window opens showing the **Sakhir** track and the ego vehicle spawned at the starting line.
 
 ### **Step 4: Run the Reactive Controller Node (Terminal 2)**
 Open a second terminal, source the workspace, and start `gap_node`:
 ```bash
-cd ~/f1tenth_ws
-source install/setup.bash
+source ~/f1tenth_ws/install/setup.bash
 ros2 run follow_the_gap_pkg gap_node
 ```
 The vehicle will immediately accelerate down the main straight and display the live 10-lap stopwatch in Terminal 2.
@@ -99,6 +97,11 @@ The vehicle will immediately accelerate down the main straight and display the l
 ### [Run_Follow_the_Gap_Controller_Sakhir_Amaya](https://www.youtube.com/watch?v=hDd4POwknmk)
 
 [![Run_Follow_the_Gap_Controller_Sakhir_Amaya](https://img.youtube.com/vi/hDd4POwknmk/hqdefault.jpg)](https://www.youtube.com/watch?v=hDd4POwknmk)
+
+
+### [**Robot_route_F1tenth_Amaya_X4**](https://www.youtube.com/watch?v=NX8cF1E9_3k)
+[![Robot_route_F1tenth_Amaya_X4](https://img.youtube.com/vi/NX8cF1E9_3k/hqdefault.jpg)](https://www.youtube.com/watch?v=NX8cF1E9_3k)
+
 
 ## **3. Speed Profile & Control Parameters**
 
