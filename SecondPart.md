@@ -41,8 +41,8 @@ The `reactive_obs_node` processes LiDAR sensor data in real time to compute a co
 
 ## Requirements & Build
 
-- **Operating System:** Ubuntu 22.04 LTS
-- **ROS 2:** Humble Hawksbill
+- **Operating System:** Ubuntu 22.04
+- **ROS 2:** Humble
 - **Simulator:** `f1tenth_gym` and `f1tenth_gym_ros`
 - **Dependencies:** `rclpy`, `numpy`, `sensor_msgs`, `nav_msgs`, `ackermann_msgs`
 
@@ -64,6 +64,12 @@ source ~/f1tenth_ws/install/setup.bash
 ros2 launch follow_the_gap_pkg sakhir_obs_sim.launch.py
 ```
 
+Once Rviz is open, do the following:
+- Press Add
+- Select RobotModel, this will allow you to see the second robot
+- In the RobotModel you added, click on Description topic
+- Select opp_robot_description
+
 **Terminal 2 (Slow Opponent Vehicle):**
 ```bash
 source ~/f1tenth_ws/install/setup.bash
@@ -75,7 +81,24 @@ ros2 run follow_the_gap_pkg opp_gap_node
 source ~/f1tenth_ws/install/setup.bash
 ros2 run follow_the_gap_pkg gap_obs_node
 ```
+### [Gap_obs_node_Execution_Amaya](https://www.youtube.com/watch?v=OgQEVQNyARY)
 
-### Expected Console Output
+<a href="https://www.youtube.com/watch?v=OgQEVQNyARY">
+  <img src="https://img.youtube.com/vi/OgQEVQNyARY/maxresdefault.jpg" alt="Gap_obs_node_Execution_Amaya" width="480">
+</a>
+
+### [Gap_obs_node_Route_Amaya](https://www.youtube.com/watch?v=gzJl2EDNjEo)
+
+<a href="https://www.youtube.com/watch?v=gzJl2EDNjEo">
+  <img src="https://img.youtube.com/vi/gzJl2EDNjEo/maxresdefault.jpg" alt="Gap_obs_node_Route_Amaya" width="480">
+</a>
+
+### [Gap_obs_node_Route_Amaya_X4](https://www.youtube.com/watch?v=Sk7rH3DD8tc)
+
+<a href="https://www.youtube.com/watch?v=Sk7rH3DD8tc">
+  <img src="https://img.youtube.com/vi/Sk7rH3DD8tc/maxresdefault.jpg" alt="Gap_obs_node_Route_Amaya_X4" width="480">
+</a>
+
+### Final console output
 
 ![Console Output](https://github.com/DanielReborn01/ReactiveControlsF1Tenth/blob/main/Salida_Consola_Practica.png)
