@@ -99,6 +99,14 @@ ros2 run follow_the_gap_pkg gap_obs_node
   <img src="https://img.youtube.com/vi/Sk7rH3DD8tc/maxresdefault.jpg" alt="Gap_obs_node_Route_Amaya_X4" width="480">
 </a>
 
+
+### [Gap_obs_node_Execution_Amaya_2nd](https://youtu.be/6VIzSrFa4LQ)
+
+<a href="https://youtu.be/6VIzSrFa4LQ" target="_blank">
+  <img src="https://img.youtube.com/vi/6VIzSrFa4LQ/maxresdefault.jpg" alt="Gap_obs_node_Execution_Amaya_2nd" width="600">
+</a>
+
+
 ### Final console output
 
 ![Console Output](https://github.com/DanielReborn01/ReactiveControlsF1Tenth/blob/main/Salida_Consola_Practica.png)
