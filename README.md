@@ -102,6 +102,12 @@ The vehicle will immediately accelerate down the main straight and display the l
 ### [**Robot_route_F1tenth_Amaya_X4**](https://www.youtube.com/watch?v=NX8cF1E9_3k)
 [![Robot_route_F1tenth_Amaya_X4](https://img.youtube.com/vi/NX8cF1E9_3k/hqdefault.jpg)](https://www.youtube.com/watch?v=NX8cF1E9_3k)
 
+### [Run_Follow_the_Gap_Controller_Sakhir_Amaya_2nd](https://youtu.be/3kb0mJHT7CU)
+
+<a href="https://youtu.be/3kb0mJHT7CU" target="_blank">
+  <img src="https://img.youtube.com/vi/3kb0mJHT7CU/maxresdefault.jpg" alt="Run_Follow_the_Gap_Controller_Sakhir_Amaya_2nd" width="600">
+</a>
+
 
 ## **3. Speed Profile & Control Parameters**
 
