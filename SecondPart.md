@@ -106,6 +106,9 @@ ros2 run follow_the_gap_pkg gap_obs_node
   <img src="https://img.youtube.com/vi/6VIzSrFa4LQ/maxresdefault.jpg" alt="Gap_obs_node_Execution_Amaya_2nd" width="600">
 </a>
 
+## **Recorded Data**
+
+https://drive.google.com/drive/folders/1jemiAwaH73tLvMzwpNZ2BY9ap1PS-AzD?usp=sharing
 
 ### Final console output
 
