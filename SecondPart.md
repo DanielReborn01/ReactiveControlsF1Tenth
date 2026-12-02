@@ -1,9 +1,11 @@
 # ReactiveControlsF1Tenth — Obstacle Avoidance (Sakhir)
 Author: William Daniel Amaya Orellana
 
-Reactive controller based on the **Follow the Gap** algorithm implemented in **ROS 2 Humble** for the `f1tenth_gym_ros` simulator. The system is designed and tuned to autonomously navigate the **Sakhir** circuit while avoiding **5 static obstacles** on the track and overtaking a slow-moving **dynamic vehicle**.
+Reactive controller based on the **Follow the Gap** algorithm implemented in **ROS 2 Humble** for the `f1tenth_gym_ros` simulator. The system is designed and tuned to autonomously navigate the **Sakhir** circuit while avoiding static obstacles on the track and overtaking slow-moving **dynamic vehicles** (supporting both 2-vehicle and 4-vehicle multi-agent scenarios).
 
-## Architecture & Operation (`gap_obs_node.py`)
+## Architecture & Operation
+
+### 1. Ego Overtaking Controller (`gap_obs_node.py`)
 
 The `reactive_obs_node` processes LiDAR sensor data in real time to compute a collision-free trajectory and regulate the vehicle's longitudinal speed:
 
@@ -13,7 +15,7 @@ The `reactive_obs_node` processes LiDAR sensor data in real time to compute a co
 - **Published Topics:**
   - `/drive` (`ackermann_msgs/AckermannDriveStamped`): Steering angle and speed commands sent to the actuator.
 
-### Key Features
+#### Key Features
 
 1. **Preprocessing & FOV Cropping:** Limits the lateral field of view (`fov_ratio = 0.16`) and applies a moving-average filter (`window_size = 3`) with a capped maximum range of `10.5 m` to eliminate measurement noise.
 2. **Disparity Extender:** Detects abrupt depth jumps greater than `0.35 m` (wall edges or obstacles) and projects the chassis safety half-width (`car_half_width = 0.40 m`) onto adjacent beams to prevent side collisions during overtakes.
@@ -26,7 +28,18 @@ The `reactive_obs_node` processes LiDAR sensor data in real time to compute a co
    - Continuous speed profile between `2.1 m/s` (hairpins/tight maneuvers) and `9.5 m/s` (clear straights), constrained by acceleration (`0.45 m/s²` per cycle) and braking (`0.90 m/s²` per cycle) ramps, plus a `4.5 m/s` safety cap when an obstacle is closer than `1.4 m`.
 6. **Live Stopwatch (10 Laps):** Automatically logs current lap time, best lap, cumulative time, and final average in the console upon completing 10 laps.
 
-## Tuned Parameters
+### 2. Multi-Agent Bridge (`multi_gym_bridge.py` — 4 Vehicles)
+
+Since the standard `f1tenth_gym_ros` bridge only supports up to 2 vehicles, `multi_gym_bridge.py` extends the `f110_gym:f110-v0` environment to simulate **4 simultaneous vehicles** (`ego_racecar`, `opp_racecar`, `opp2_racecar`, and `opp3_racecar`):
+
+- **Agent Topics & Namespaces:**
+  - **Ego (`ego_racecar`):** `/scan`, `/ego_racecar/odom`, `/drive`
+  - **Opponent 1 (`opp_racecar`):** `/opp_scan`, `/opp_racecar/odom`, `/opp_drive`
+  - **Opponent 2 (`opp2_racecar`):** `/opp2_scan`, `/opp2_racecar/odom`, `/opp2_drive`
+  - **Opponent 3 (`opp3_racecar`):** `/opp3_scan`, `/opp3_racecar/odom`, `/opp3_drive`
+- **Opponent Control (`opp_gap_node.py`):** Three independent instances of `opp_gap_node` are launched via ROS 2 topic remapping so each opponent navigates autonomously without modifying the node's source code.
+
+## Tuned Parameters (`gap_obs_node.py`)
 
 | Parameter | Value | Description |
 | :--- | :---: | :--- |
@@ -44,19 +57,19 @@ The `reactive_obs_node` processes LiDAR sensor data in real time to compute a co
 - **Operating System:** Ubuntu 22.04
 - **ROS 2:** Humble
 - **Simulator:** `f1tenth_gym` and `f1tenth_gym_ros`
-- **Dependencies:** `rclpy`, `numpy`, `sensor_msgs`, `nav_msgs`, `ackermann_msgs`
-
-If you completed the first part, the part that includes gap_node, you will not have problems.
+- **Dependencies:** `rclpy`, `numpy`, `sensor_msgs`, `nav_msgs`, `geometry_msgs`, `ackermann_msgs`, `tf2_ros`, `transforms3d`
 
 ```bash
 cd ~/f1tenth_ws
-colcon build --packages-select follow_the_gap_pkg
+colcon build --packages-select follow_the_gap_pkg --symlink-install
 source install/setup.bash
 ```
 
 ## Execution
 
-To run the full simulation on the Sakhir circuit with the 5 static obstacles and the opponent vehicle on track, open three terminals and execute the following commands:
+### Scenario A: 2-Vehicle Simulation (`Sakhir_map_obs` — 5 Static Obstacles + 1 Opponent)
+
+Open three terminals and execute the following commands:
 
 **Terminal 1 (Simulator & Obstacle Map):**
 ```bash
@@ -64,11 +77,9 @@ source ~/f1tenth_ws/install/setup.bash
 ros2 launch follow_the_gap_pkg sakhir_obs_sim.launch.py
 ```
 
-Once Rviz is open, do the following:
-- Press Add
-- Select RobotModel, this will allow you to see the second robot
-- In the RobotModel you added, click on Description topic
-- Select opp_robot_description
+Once RViz is open, add the opponent model:
+- Press **Add** → **By display type** → **RobotModel**
+- Set **Description Topic** to `/opp_robot_description`
 
 **Terminal 2 (Slow Opponent Vehicle):**
 ```bash
@@ -81,6 +92,44 @@ ros2 run follow_the_gap_pkg opp_gap_node
 source ~/f1tenth_ws/install/setup.bash
 ros2 run follow_the_gap_pkg gap_obs_node
 ```
+
+---
+
+### Scenario B: 4-Vehicle Simulations (`Sakhir_map_2nd` & `Sakhir_map_obs_2nd`)
+
+Both 2nd-edition maps (`Sakhir_map_2nd` without static obstacles and `Sakhir_map_obs_2nd` with static obstacles) run **4 vehicles** (`1 Ego + 3 Opponents`) using a single environment launcher and 3 terminals:
+
+**Terminal 1 (4-Vehicle Simulator & RViz2):** Choose **one** of the two maps to launch:
+
+- **Option 1: Sakhir 2nd Track** (4 vehicles, no static obstacles)
+```bash
+source ~/f1tenth_ws/install/setup.bash
+ros2 launch follow_the_gap_pkg sakhir_2nd_sim.launch.py
+```
+
+- **Option 2: Sakhir 2nd Track with Static Obstacles** (4 vehicles + static obstacles)
+```bash
+source ~/f1tenth_ws/install/setup.bash
+ros2 launch follow_the_gap_pkg sakhir_obs_2nd_sim.launch.py
+```
+
+*(Note: If the extra opponent meshes are not yet saved in your RViz config, press **Add → RobotModel** in RViz2 and assign `/opp_robot_description`, `/opp2_robot_description`, and `/opp3_robot_description`.)*
+
+**Terminal 2 (Launch All 3 Opponent Vehicles):**
+```bash
+source ~/f1tenth_ws/install/setup.bash
+ros2 run follow_the_gap_pkg opp_gap_node --ros-args -r __node:=opp1_gap_node -r opp_scan:=/opp_scan -r opp_drive:=/opp_drive & \
+ros2 run follow_the_gap_pkg opp_gap_node --ros-args -r __node:=opp2_gap_node -r opp_scan:=/opp2_scan -r opp_drive:=/opp2_drive & \
+ros2 run follow_the_gap_pkg opp_gap_node --ros-args -r __node:=opp3_gap_node -r opp_scan:=/opp3_scan -r opp_drive:=/opp3_drive & \
+wait
+```
+
+**Terminal 3 (Ego Overtaking Controller & Live Stopwatch):**
+```bash
+source ~/f1tenth_ws/install/setup.bash
+ros2 run follow_the_gap_pkg gap_obs_node
+```
+
 ### [Gap_obs_node_Execution_Amaya](https://www.youtube.com/watch?v=OgQEVQNyARY)
 
 <a href="https://www.youtube.com/watch?v=OgQEVQNyARY">
@@ -95,10 +144,9 @@ ros2 run follow_the_gap_pkg gap_obs_node
 
 ### [Gap_obs_node_Route_Amaya_X4](https://www.youtube.com/watch?v=Sk7rH3DD8tc)
 
-<a href="https://www.youtube.com/watch?v=Sk7rH3DD8tc">
-  <img src="https://img.youtube.com/vi/Sk7rH3DD8tc/maxresdefault.jpg" alt="Gap_obs_node_Route_Amaya_X4" width="480">
+<a href="https://www.youtube.com/watch?v=Sk7rH3DD8tc" target="_blank">
+  <img src="https://img.youtube.com/vi/Sk7rH3DD8tc/hqdefault.jpg" alt="Gap_obs_node_Route_Amaya_X4" width="480">
 </a>
-
 
 ### [Gap_obs_node_Execution_Amaya_2nd](https://youtu.be/6VIzSrFa4LQ)
 
@@ -106,9 +154,21 @@ ros2 run follow_the_gap_pkg gap_obs_node
   <img src="https://img.youtube.com/vi/6VIzSrFa4LQ/maxresdefault.jpg" alt="Gap_obs_node_Execution_Amaya_2nd" width="600">
 </a>
 
+### [Gap_obs_node_Execution_Amaya_4Cars](https://youtu.be/Ow9Oygaw47w)
+
+<a href="https://youtu.be/Ow9Oygaw47w" target="_blank">
+  <img src="https://img.youtube.com/vi/Ow9Oygaw47w/hqdefault.jpg" alt="Gap_obs_node_Execution_Amaya_4Cars" width="600">
+</a>
+
+### [Gap_obs_node_4cars_execution_Amaya](https://youtu.be/6Y6KeGGgbP4)
+
+<a href="https://youtu.be/6Y6KeGGgbP4" target="_blank">
+  <img src="https://img.youtube.com/vi/6Y6KeGGgbP4/hqdefault.jpg" alt="Gap_obs_node_4cars_execution_Amaya" width="600">
+</a>
+
 ## **Recorded Data**
 
-https://drive.google.com/drive/folders/1jemiAwaH73tLvMzwpNZ2BY9ap1PS-AzD?usp=sharing
+[https://drive.google.com/drive/folders/1jemiAwaH73tLvMzwpNZ2BY9ap1PS-AzD?usp=sharing](https://drive.google.com/drive/folders/1jemiAwaH73tLvMzwpNZ2BY9ap1PS-AzD?usp=sharing)
 
 ### Final console output
 
