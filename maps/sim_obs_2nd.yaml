@@ -1,0 +1,52 @@
+bridge:
+  ros__parameters:
+    ego_namespace: 'ego_racecar'
+    ego_scan_topic: 'scan'
+    ego_odom_topic: 'odom'
+    ego_drive_topic: 'drive'
+
+    opp_namespace: 'opp_racecar'
+    opp_scan_topic: 'opp_scan'
+    opp_odom_topic: 'odom'
+    opp_drive_topic: 'opp_drive'
+
+    opp2_namespace: 'opp2_racecar'
+    opp2_scan_topic: 'opp2_scan'
+    opp2_odom_topic: 'odom'
+    opp2_drive_topic: 'opp2_drive'
+
+    opp3_namespace: 'opp3_racecar'
+    opp3_scan_topic: 'opp3_scan'
+    opp3_odom_topic: 'odom'
+    opp3_drive_topic: 'opp3_drive'
+
+    scan_distance_to_base_link: 0.275
+    scan_fov: 4.7
+    scan_beams: 1080
+
+    map_path: 'maps/Sakhir_map_obs_2nd'
+    map_img_ext: '.png'
+
+    num_agent: 4
+
+    # Ego (Vehículo 1)
+    sx: 0.0
+    sy: 0.0
+    stheta: 1.57
+
+    # Opp 1 (Vehículo 2)
+    sx1: 0.0
+    sy1: 2.5
+    stheta1: 1.57
+
+    # Opp 2 (Vehículo 3)
+    sx2: 0.0
+    sy2: 5.0
+    stheta2: 1.57
+
+    # Opp 3 (Vehículo 4)
+    sx3: 0.0
+    sy3: 7.5
+    stheta3: 1.57
+
+    kb_teleop: True
