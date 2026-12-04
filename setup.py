@@ -28,6 +28,7 @@ setup(
             'gap_obs_node = follow_the_gap_pkg.gap_obs_node:main',
             'opp_gap_node = follow_the_gap_pkg.opp_gap_node:main',
             'multi_gym_bridge = follow_the_gap_pkg.multi_gym_bridge:main',
+            'lap_monitor_node = follow_the_gap_pkg.lap_monitor_node:main',
         ],
     },
 )
