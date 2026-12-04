@@ -177,11 +177,12 @@ ros2 run follow_the_gap_pkg gap_obs_node
   <img src="https://img.youtube.com/vi/Ow9Oygaw47w/hqdefault.jpg" alt="Gap_obs_node_Execution_Amaya_4Cars" width="600">
 </a>
 
-### [Gap_obs_node_4cars_execution_Amaya](https://youtu.be/6Y6KeGGgbP4)
+### [Gap_node_4cars_execution_Amaya](https://youtu.be/vE8wm5dQ3oY)
 
-<a href="https://youtu.be/6Y6KeGGgbP4" target="_blank">
-  <img src="https://img.youtube.com/vi/6Y6KeGGgbP4/hqdefault.jpg" alt="Gap_obs_node_4cars_execution_Amaya" width="600">
+<a href="https://youtu.be/vE8wm5dQ3oY" target="_blank">
+  <img src="https://img.youtube.com/vi/vE8wm5dQ3oY/hqdefault.jpg" alt="Gap_node_4cars_execution_Amaya" width="600">
 </a>
+
 
 ## **Recorded Data**
 
