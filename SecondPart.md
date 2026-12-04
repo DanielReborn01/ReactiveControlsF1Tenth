@@ -171,16 +171,17 @@ ros2 run follow_the_gap_pkg gap_obs_node
   <img src="https://img.youtube.com/vi/6VIzSrFa4LQ/maxresdefault.jpg" alt="Gap_obs_node_Execution_Amaya_2nd" width="600">
 </a>
 
-### [Gap_obs_node_Execution_Amaya_4Cars](https://youtu.be/Ow9Oygaw47w)
 
-<a href="https://youtu.be/Ow9Oygaw47w" target="_blank">
-  <img src="https://img.youtube.com/vi/Ow9Oygaw47w/hqdefault.jpg" alt="Gap_obs_node_Execution_Amaya_4Cars" width="600">
+### [Gap_node_4cars_execution_Amaya](https://youtu.be/JI23QcY-9iw)
+
+<a href="https://youtu.be/JI23QcY-9iw" target="_blank">
+  <img src="https://img.youtube.com/vi/JI23QcY-9iw/hqdefault.jpg" alt="Gap_obs_node_4cars_execution_Amaya" width="600">
 </a>
 
-### [Gap_node_4cars_execution_Amaya](https://youtu.be/vE8wm5dQ3oY)
+### [Gap_obs_node_4cars_execution_Amaya_2nd](https://youtu.be/vE8wm5dQ3oY)
 
 <a href="https://youtu.be/vE8wm5dQ3oY" target="_blank">
-  <img src="https://img.youtube.com/vi/vE8wm5dQ3oY/hqdefault.jpg" alt="Gap_node_4cars_execution_Amaya" width="600">
+  <img src="https://img.youtube.com/vi/vE8wm5dQ3oY/hqdefault.jpg" alt="Gap_node_4cars_execution_Amaya_2nd" width="600">
 </a>
 
 
