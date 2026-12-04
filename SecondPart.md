@@ -93,6 +93,23 @@ source ~/f1tenth_ws/install/setup.bash
 ros2 run follow_the_gap_pkg gap_obs_node
 ```
 
+**Terminal 4-Vehicle Lap & Speed Monitor (`lap_monitor_node.py`)**
+
+To display real-time lap counts, current speed, total time, and lap-by-lap splits for all 4 vehicles (`EGO`, `OPP`, `OPP2`, `OPP3`) simultaneously in a 2×2 `tmux` grid:
+
+```bash
+tmux kill-session -t f1tenth 2>/dev/null; \
+tmux new-session -d -s f1tenth "source ~/f1tenth_ws/install/setup.bash && ros2 run follow_the_gap_pkg lap_monitor_node --ros-args -p namespace:=ego_racecar -p label:=EGO -p start_y:=0.0" \; \
+  split-window -h "source ~/f1tenth_ws/install/setup.bash && ros2 run follow_the_gap_pkg lap_monitor_node --ros-args -p namespace:=opp_racecar -p label:=OPP -p start_y:=2.5" \; \
+  select-pane -t 0 \; \
+  split-window -v "source ~/f1tenth_ws/install/setup.bash && ros2 run follow_the_gap_pkg lap_monitor_node --ros-args -p namespace:=opp2_racecar -p label:=OPP2 -p start_y:=5.0" \; \
+  select-pane -t 2 \; \
+  split-window -v "source ~/f1tenth_ws/install/setup.bash && ros2 run follow_the_gap_pkg lap_monitor_node --ros-args -p namespace:=opp3_racecar -p label:=OPP3 -p start_y:=7.5" \; \
+  attach-session -t f1tenth
+```
+
+*(To close the 4-pane grid once the run finishes, press `Ctrl + B`, type `:kill-session`, and press `Enter`.)*
+
 ---
 
 ### Scenario B: 4-Vehicle Simulations (`Sakhir_map_2nd` & `Sakhir_map_obs_2nd`)
